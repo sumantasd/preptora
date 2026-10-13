@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none">
+  <!-- Brand Icon -->
+  <g transform="translate(4, 4)">
+    <defs>
+      <linearGradient id="prepGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FCD34D" />
+        <stop offset="50%" stop-color="#E8AE2A" />
+        <stop offset="100%" stop-color="#B8860B" />
+      </linearGradient>
+      <linearGradient id="prepBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" />
+        <stop offset="100%" stop-color="#168DD4" />
+      </linearGradient>
+    </defs>
+    
+    <!-- Outer Shield / Diamond Frame -->
+    <rect x="4" y="4" width="48" height="48" rx="12" fill="#0A2743" stroke="url(#prepGold)" stroke-width="2"/>
+    
+    <!-- Abstract Stylized P + Pure Drop + Vent Flame Fusion -->
+    <path d="M 22 14 L 33 14 C 38 14 41 17 41 22 C 41 27 38 30 33 30 L 22 30 Z" fill="none" stroke="url(#prepGold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 22 14 L 22 42" stroke="url(#prepGold)" stroke-width="3.5" stroke-linecap="round"/>
+    
+    <!-- Pure Water Drop Accent -->
+    <path d="M 32 35 C 32 35 37 39 37 41.5 C 37 43.5 35 45 33 45 C 31 45 29 43.5 29 41.5 C 29 39 32 35 32 35 Z" fill="url(#prepBlue)"/>
+  </g>
+  
+  <!-- Brand Typography -->
+  <text x="74" y="38" font-family="'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" letter-spacing="4" fill="#FFFFFF">
+    PREPT<tspan fill="#E8AE2A">O</tspan>RA
+  </text>
+  
+  <!-- Brand Tagline -->
+  <text x="76" y="52" font-family="'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.5" fill="#94A3B8">
+    SMART LIVING <tspan fill="#E8AE2A">•</tspan> PURE LIVING
+  </text>
+</svg>
