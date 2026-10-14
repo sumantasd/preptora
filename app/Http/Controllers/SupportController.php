@@ -79,7 +79,7 @@ class SupportController extends Controller
 
     public function brochures(): View
     {
-        $products = Product::where('is_active', true)
+        $products = Product::publiclyVisible()
             ->with('category')
             ->orderBy('category_id')
             ->orderBy('display_order')

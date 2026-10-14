@@ -46,6 +46,36 @@ class Product extends Model
         ];
     }
 
+    /**
+     * The approved public chimney model slugs per official catalogue:
+     * 1. GALAXY 90/75/60 CM BLDC+
+     * 2. GALAXY 90/75/60 CM BLDC
+     * 3. GOLD 90/75/60 BLDC
+     */
+    public const PUBLIC_MODEL_SLUGS = [
+        'preptora-galaxy-90-curve-chimney',
+        'preptora-galaxy-60-t-shape-chimney',
+        'preptora-sleek-incline-90-chimney',
+        'galaxy-90-75-60-cm-bldc-plus',
+        'galaxy-90-75-60-cm-bldc',
+        'gold-90-75-60-bldc',
+    ];
+
+    public const PUBLIC_MODEL_IDS = [1, 2, 3];
+
+    /**
+     * Scope a query to only include the 3 approved catalogue chimney model families.
+     * Restricts public visibility at backend/query level across the entire site.
+     */
+    public function scopePubliclyVisible($query)
+    {
+        return $query->where('is_active', true)
+                     ->where(function ($q) {
+                         $q->whereIn('id', self::PUBLIC_MODEL_IDS)
+                           ->orWhereIn('slug', self::PUBLIC_MODEL_SLUGS);
+                     });
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(ProductCategory::class, 'category_id');

@@ -29,13 +29,21 @@
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('products.index') }}" 
                    class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ !request('category') ? 'bg-gold text-navy-deep' : 'bg-navy-dark text-slate-300 hover:text-gold border border-slate-700' }}">
-                    All Appliances ({{ \App\Models\Product::where('is_active', true)->count() }})
+                    All Appliances ({{ \App\Models\Product::publiclyVisible()->count() }})
                 </a>
                 @foreach($categories as $cat)
-                    <a href="{{ route('products.index', ['category' => $cat->slug]) }}" 
-                       class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ request('category') === $cat->slug ? 'bg-gold text-navy-deep' : 'bg-navy-dark text-slate-300 hover:text-gold border border-slate-700' }}">
-                        {{ $cat->name }} ({{ $cat->products_count }})
-                    </a>
+                    @if($cat->slug === 'ro-water-purifier')
+                        <a href="{{ route('products.category', $cat->slug) }}" 
+                           class="px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-navy-dark text-slate-300 hover:text-gold border border-slate-700 inline-flex items-center gap-1.5">
+                            <span>{{ $cat->name }}</span>
+                            <span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-extrabold">Coming Soon</span>
+                        </a>
+                    @else
+                        <a href="{{ route('products.index', ['category' => $cat->slug]) }}" 
+                           class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ request('category') === $cat->slug ? 'bg-gold text-navy-deep' : 'bg-navy-dark text-slate-300 hover:text-gold border border-slate-700' }}">
+                            {{ $cat->name }} ({{ $cat->products_count }})
+                        </a>
+                    @endif
                 @endforeach
             </div>
         </div>

@@ -335,14 +335,25 @@
                 </button>
                 <button type="button" 
                         data-filter="ro-water-purifier" 
-                        class="category-tab-btn px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 bg-white text-navy-deep border border-slate-200 hover:border-gold hover:text-gold shadow-sm">
-                    RO Water Purifier
+                        class="category-tab-btn px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 bg-white text-navy-deep border border-slate-200 hover:border-gold hover:text-gold shadow-sm inline-flex items-center gap-1.5">
+                    <span>RO Water Purifier</span>
+                    <span class="text-[9px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Coming Soon</span>
                 </button>
             </div>
         </div>
 
-        <!-- 4 Product Cards Grid (Matching Reference Screenshot) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 3 Product Cards Grid (Matching 3 Approved Chimney Model Families) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+            <!-- RO Water Purifier Coming Soon State for Tab Switch -->
+            <div id="ro-water-purifier-empty-state" class="col-span-full hidden py-14 px-6 rounded-3xl bg-gradient-to-br from-[#06182B] via-[#0A2540] to-[#0252A2] text-white text-center shadow-xl border border-gold/30">
+                <span class="inline-block text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-[0.25em] mb-2">RO Water Purifier</span>
+                <h3 class="text-3xl sm:text-4xl font-black font-heading uppercase text-gold tracking-tight mb-3">Coming Soon</h3>
+                <p class="text-sm sm:text-base text-slate-200 max-w-lg mx-auto mb-6">We’re preparing our next generation of water purification solutions. Stay tuned.</p>
+                <a href="{{ url('/products/ro-water-purifier') }}" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-navy-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition-all">
+                    <span>View Purifier Page</span>
+                    <svg class="w-4 h-4 text-navy-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
             @foreach($featuredProducts as $product)
                 <div class="product-item-card rounded-2xl border border-slate-200 bg-white hover:border-gold/60 hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group relative"
                      data-category="{{ $product->category->slug }}">

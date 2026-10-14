@@ -19,11 +19,13 @@ class HomeController extends Controller
             ->get();
 
         $categories = ProductCategory::where('is_active', true)
-            ->withCount(['activeProducts as products_count'])
+            ->withCount(['products as products_count' => function ($q) {
+                $q->publiclyVisible();
+            }])
             ->orderBy('display_order')
             ->get();
 
-        $featuredProducts = Product::where('is_active', true)
+        $featuredProducts = Product::publiclyVisible()
             ->where('is_featured', true)
             ->with(['category', 'highlightSpecifications'])
             ->orderBy('display_order')
@@ -34,7 +36,7 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $allProducts = Product::where('is_active', true)
+        $allProducts = Product::publiclyVisible()
             ->orderBy('display_order')
             ->get();
 

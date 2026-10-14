@@ -100,23 +100,24 @@
                     @endif
                 </div>
 
-                <!-- Selectable Size Options (Matching Screenshot: 60 CM, 75 CM, 90 CM) -->
+                <!-- Selectable Size Options (Catalogue: 90 / 75 / 60 CM) -->
                 @if($product->category->slug === 'kitchen-chimney')
                     <div>
                         <h4 class="text-xs font-bold uppercase tracking-wider text-navy-deep mb-2.5">
-                            Size
+                            Available Sizes
                         </h4>
                         <div class="flex items-center gap-3">
-                            <button type="button" class="px-5 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 hover:border-gold hover:text-navy-deep text-slate-700 transition-colors">
+                            <span class="px-4 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-slate-50 text-slate-700">
                                 60 CM
-                            </button>
-                            <button type="button" class="px-5 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 hover:border-gold hover:text-navy-deep text-slate-700 transition-colors">
+                            </span>
+                            <span class="px-4 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-slate-50 text-slate-700">
                                 75 CM
-                            </button>
-                            <button type="button" class="px-5 py-2 rounded-xl text-xs font-bold border-2 border-gold bg-gold/10 text-navy-deep shadow-sm">
+                            </span>
+                            <span class="px-4 py-2 rounded-xl text-xs font-bold border-2 border-gold bg-gold/15 text-navy-deep font-extrabold shadow-sm">
                                 90 CM
-                            </button>
+                            </span>
                         </div>
+                        <p class="text-[11px] text-slate-500 mt-2">Available across all three standard kitchen hood sizes: 90 cm, 75 cm, and 60 cm.</p>
                     </div>
                 @endif
 
@@ -143,7 +144,9 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </button>
 
-                    <a href="{{ route('support.brochures') }}" 
+                    <a href="{{ $product->brochure_file ? asset($product->brochure_file) : route('support.brochures') }}" 
+                       target="_blank"
+                       download
                        class="w-full sm:flex-1 border-2 border-navy-deep hover:bg-navy-deep hover:text-white text-navy-deep font-bold text-xs uppercase tracking-wider py-3.5 rounded-full transition-colors flex items-center justify-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                         <span>Download Brochure</span>

@@ -263,6 +263,15 @@ function initCategoryTabs() {
                     item.style.display = 'none';
                 }
             });
+
+            const roEmptyState = document.getElementById('ro-water-purifier-empty-state');
+            if (roEmptyState) {
+                if (targetCat === 'ro-water-purifier') {
+                    roEmptyState.classList.remove('hidden');
+                } else {
+                    roEmptyState.classList.add('hidden');
+                }
+            }
         });
     });
 }

@@ -12,7 +12,7 @@ class SeoController extends Controller
     public function sitemap(): Response
     {
         $categories = ProductCategory::where('is_active', true)->get();
-        $products = Product::where('is_active', true)->get();
+        $products = Product::publiclyVisible()->get();
         $blogs = BlogPost::where('is_published', true)->get();
 
         $content = view('frontend.seo.sitemap', compact('categories', 'products', 'blogs'))->render();

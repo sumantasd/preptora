@@ -41,4 +41,9 @@ class ProductCategory extends Model
     {
         return $this->products()->where('is_active', true);
     }
+
+    public function publicProducts(): HasMany
+    {
+        return $this->products()->publiclyVisible();
+    }
 }

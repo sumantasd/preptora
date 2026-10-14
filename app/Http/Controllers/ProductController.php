@@ -11,7 +11,12 @@ class ProductController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Product::where('is_active', true)->with(['category', 'highlightSpecifications']);
+        // If explicitly requesting the RO Water Purifier category filter, render the Coming Soon page
+        if ($request->input('category') === 'ro-water-purifier') {
+            return view('frontend.products.coming-soon-ro');
+        }
+
+        $query = Product::publiclyVisible()->with(['category', 'highlightSpecifications']);
 
         // Filter by category
         if ($request->filled('category')) {
@@ -52,7 +57,9 @@ class ProductController extends Controller
         $products = $query->paginate(9)->withQueryString();
 
         $categories = ProductCategory::where('is_active', true)
-            ->withCount(['activeProducts as products_count'])
+            ->withCount(['products as products_count' => function ($q) {
+                $q->publiclyVisible();
+            }])
             ->orderBy('display_order')
             ->get();
 
@@ -66,12 +73,17 @@ class ProductController extends Controller
 
     public function category(string $categorySlug, Request $request): View
     {
+        // RO Water Purifier category displays the premium Coming Soon page
+        if ($categorySlug === 'ro-water-purifier') {
+            return view('frontend.products.coming-soon-ro');
+        }
+
         $category = ProductCategory::where('slug', $categorySlug)
             ->where('is_active', true)
             ->firstOrFail();
 
-        $query = Product::where('category_id', $category->id)
-            ->where('is_active', true)
+        $query = Product::publiclyVisible()
+            ->where('category_id', $category->id)
             ->with(['highlightSpecifications', 'specifications']);
 
         // Search
@@ -149,35 +161,39 @@ class ProductController extends Controller
 
     public function show(string $slug): View
     {
-        $product = Product::where('slug', $slug)
-            ->where('is_active', true)
+        $product = Product::publiclyVisible()
+            ->where('slug', $slug)
             ->with(['category', 'specifications', 'images'])
             ->first();
 
         if (!$product) {
             $slugMap = [
+                'galaxy-90-75-60-cm-bldc-plus' => 'preptora-galaxy-90-curve-chimney',
+                'galaxy-90-75-60-cm-bldc' => 'preptora-galaxy-60-t-shape-chimney',
+                'gold-90-75-60-bldc' => 'preptora-sleek-incline-90-chimney',
+                'galaxy-bldc-plus' => 'preptora-galaxy-90-curve-chimney',
+                'galaxy-bldc' => 'preptora-galaxy-60-t-shape-chimney',
+                'gold-bldc' => 'preptora-sleek-incline-90-chimney',
                 'galaxy-90-cm-bldc' => 'preptora-galaxy-90-curve-chimney',
                 'galaxy-75-cm-bldc' => 'preptora-galaxy-60-t-shape-chimney',
                 'galaxy-60-cm-bldc' => 'preptora-sleek-incline-90-chimney',
-                'aqua-pure-pro' => 'preptora-aquapure-10l-ro-water-purifier',
-                'aqua-fresh' => 'preptora-hydroclean-copper-ro-water-purifier',
-                'aqua-elite' => 'preptora-purelife-undersink-ro-water-purifier',
             ];
             if (isset($slugMap[$slug])) {
-                $product = Product::where('slug', $slugMap[$slug])
-                    ->where('is_active', true)
+                $product = Product::publiclyVisible()
+                    ->where('slug', $slugMap[$slug])
                     ->with(['category', 'specifications', 'images'])
                     ->first();
             }
         }
 
+        // Direct product URLs for hidden products (e.g. RO water purifiers) must return 404
         if (!$product) {
             abort(404);
         }
 
-        $relatedProducts = Product::where('category_id', $product->category_id)
+        $relatedProducts = Product::publiclyVisible()
+            ->where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
-            ->where('is_active', true)
             ->with('category')
             ->take(4)
             ->get();
@@ -193,19 +209,19 @@ class ProductController extends Controller
         }
         $productIds = array_filter(array_map('intval', (array) $productIds));
 
-        // Available products for dropdown selection
-        $allProducts = Product::where('is_active', true)
+        // Available products for dropdown selection - only publicly visible chimney models
+        $allProducts = Product::publiclyVisible()
             ->with('category')
             ->orderBy('display_order')
             ->get();
 
-        // Default to comparing the first 2 or 3 products if none passed
+        // Default to comparing the 3 approved catalogue models
         if (empty($productIds)) {
-            $productIds = $allProducts->take(3)->pluck('id')->toArray();
+            $productIds = $allProducts->pluck('id')->toArray();
         }
 
-        $selectedProducts = Product::whereIn('id', $productIds)
-            ->where('is_active', true)
+        $selectedProducts = Product::publiclyVisible()
+            ->whereIn('id', $productIds)
             ->with(['category', 'specifications'])
             ->get();
 

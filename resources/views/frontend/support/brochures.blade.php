@@ -12,9 +12,15 @@
             Download Brochures & Manuals
         </h1>
         <div class="gold-divider mx-auto my-3"></div>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Detailed dimensions, ducting guidelines, installation drawings, and warranty registrations available for instant viewing and download.
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+            Detailed dimensions, ducting guidelines, installation drawings, and technical specifications available for instant viewing and download.
         </p>
+        <a href="/brochures/preptora-kitchen-chimney-catalogue.pdf" 
+           download 
+           class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-navy-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-full shadow-lg transition-all">
+            <svg class="w-4 h-4 text-navy-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download Complete Chimney Catalogue (PDF)</span>
+        </a>
     </div>
 </section>
 

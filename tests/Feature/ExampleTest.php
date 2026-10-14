@@ -46,7 +46,35 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/product/preptora-galaxy-90-curve-chimney');
         $response->assertStatus(200);
-        $response->assertSee('Galaxy 90 CM BLDC+');
+        $response->assertSee('GALAXY 90/75/60 CM BLDC+');
+    }
+
+    /**
+     * Test catalogue restriction: only 3 approved chimneys visible, RO is coming soon.
+     */
+    public function test_public_catalogue_restrictions_and_coming_soon(): void
+    {
+        // 1. All products page shows 3 approved chimney models
+        $productsResponse = $this->get('/products');
+        $productsResponse->assertStatus(200);
+        $productsResponse->assertSee('GALAXY 90/75/60 CM BLDC+');
+        $productsResponse->assertSee('GALAXY 90/75/60 CM BLDC');
+        $productsResponse->assertSee('GOLD 90/75/60 BLDC');
+        $productsResponse->assertDontSee('Aqua Pure Pro');
+        $productsResponse->assertDontSee('Aqua Fresh');
+
+        // 2. RO Water Purifier renders Coming Soon page with exact text
+        $roResponse = $this->get('/products/ro-water-purifier');
+        $roResponse->assertStatus(200);
+        $roResponse->assertSee('RO Water Purifier');
+        $roResponse->assertSee('Coming');
+        $roResponse->assertSee('Soon');
+        $roResponse->assertSee('We’re preparing our next generation of water purification solutions. Stay tuned.');
+        $roResponse->assertDontSee('Aqua Pure Pro');
+
+        // 3. Direct URL to hidden purifier returns 404
+        $hiddenResponse = $this->get('/product/preptora-aquapure-10l-ro-water-purifier');
+        $hiddenResponse->assertStatus(404);
     }
 
     /**
