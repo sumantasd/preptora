@@ -64,7 +64,7 @@
                     <article class="preptora-card rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm flex flex-col justify-between">
                         <div>
                             <div class="relative h-48 overflow-hidden bg-slate-100">
-                                <img src="{{ $post->featured_image ?? '/images/categories/kitchen-chimney.jpg' }}" 
+                                <img src="{{ $post->featured_image ?? '/images/categories/kitchen-chimney-preptora.webp' }}"
                                      alt="{{ $post->title }}" 
                                      class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
                                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-deep text-gold text-[10px] font-bold uppercase tracking-wider">

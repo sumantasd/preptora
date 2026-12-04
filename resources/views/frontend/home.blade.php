@@ -7,30 +7,43 @@
 
 <!-- =========================================================================
      SECTION 1: HERO CAROUSEL (EXACTLY THREE SLIDES IN SPECIFIED ORDER)
-     Slide 1: All Products | Slide 2: Kitchen Chimney | Slide 3: RO Water Purifier
+     Slide 1: GALAXY BLDC+ Curved | Slide 2: GALAXY BLDC Oval T-Shape | Slide 3: GOLD BLDC T-Shape
 ========================================================================= -->
-<section id="preptora-hero-carousel" class="hero-slider-container min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] xl:min-h-[700px] 2xl:min-h-[740px] flex items-center relative overflow-hidden bg-navy-deep" aria-label="Featured Product Showcase">
+<section id="preptora-hero-carousel" class="hero-slider-container min-h-[640px] sm:min-h-[660px] lg:min-h-[660px] xl:min-h-[700px] 2xl:min-h-[740px] flex items-end lg:items-center relative overflow-hidden bg-navy-deep" aria-label="Featured Product Showcase">
     <!-- Carousel Slides Track -->
     @foreach($slides as $index => $slide)
-        <div class="hero-slide {{ $index === 0 ? 'active' : '' }} w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] xl:min-h-[700px] 2xl:min-h-[740px] flex items-center relative py-12 sm:py-16 lg:py-20" 
+        @php
+            $mobileSlideMap = [
+                '/images/slides/hero-galaxy-bldc-plus-desktop.webp' => '/images/slides/hero-galaxy-bldc-plus-mobile.webp',
+                '/images/slides/hero-galaxy-bldc-desktop.webp' => '/images/slides/hero-galaxy-bldc-mobile.webp',
+                '/images/slides/hero-gold-bldc-desktop.webp' => '/images/slides/hero-gold-bldc-mobile.webp',
+            ];
+            $mobileImage = $mobileSlideMap[$slide->image_path] ?? $slide->image_path;
+        @endphp
+        <div class="hero-slide {{ $index === 0 ? 'active' : '' }} w-full min-h-[640px] sm:min-h-[660px] lg:min-h-[660px] xl:min-h-[700px] 2xl:min-h-[740px] flex items-end lg:items-center relative pt-60 pb-14 sm:pt-64 sm:pb-16 lg:py-20"
              data-slide-index="{{ $index }}"
              aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
             
             <!-- Slide Background Layer -->
             <div class="absolute inset-0 z-0">
-                <img src="{{ $slide->image_path }}" 
-                     alt="{{ $slide->headline }}" 
-                     class="w-full h-full object-cover object-center lg:object-right transform scale-101 transition-transform duration-1000 ease-out">
+                <picture class="block w-full h-full">
+                    <source media="(max-width: 1023px)" srcset="{{ $mobileImage }}">
+                    <img src="{{ $slide->image_path }}"
+                         alt="{{ $slide->headline }}"
+                         width="1920"
+                         height="850"
+                         class="w-full h-full object-cover object-top lg:object-right transform scale-101 transition-transform duration-1000 ease-out">
+                </picture>
                 
-                <!-- Cinematic Vignettes Matching Screenshot -->
-                <!-- 1. Left Gradient: Deep Navy & Black covering text area (~55-65%) with smooth feather -->
-                <div class="absolute inset-0 bg-gradient-to-r from-[#06182B] via-[#06182B]/95 via-45% to-transparent lg:w-[65%] pointer-events-none z-[1]"></div>
+                <!-- Cinematic Vignettes -->
+                <!-- 1. Left Gradient (Desktop): Deep Navy covering text area (~55-65%) with smooth feather -->
+                <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#06182B] via-[#06182B]/95 via-45% to-transparent lg:w-[65%] pointer-events-none z-[1]"></div>
                 
                 <!-- 2. Ambient Top and Bottom Contrast Shadow -->
-                <div class="absolute inset-0 bg-gradient-to-b from-[#06182B]/60 via-transparent to-[#06182B]/80 pointer-events-none z-[1]"></div>
+                <div class="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#06182B]/60 via-transparent to-[#06182B]/80 pointer-events-none z-[1]"></div>
 
-                <!-- 3. Mobile/Tablet contrast overlay -->
-                <div class="lg:hidden absolute inset-0 bg-[#06182B]/75 pointer-events-none z-[1]"></div>
+                <!-- 3. Mobile/Tablet bottom contrast overlay (keeps upper chimney completely clear) -->
+                <div class="lg:hidden absolute inset-0 bg-gradient-to-t from-[#06182B] via-[#06182B]/90 via-45% to-transparent pointer-events-none z-[1]"></div>
             </div>
 
             <!-- Slide Content Overlay (Positioned exactly on Left Panel ~42-48% width) -->
@@ -39,7 +52,7 @@
                     
                     <!-- 1. Small PREPTORA Brand Logo (Matching Screenshot) -->
                     <div class="flex items-center gap-2 mb-2 sm:mb-3">
-                        <img src="/images/brand/preptora-logo-dark.png" 
+                        <img src="/images/brand/preptora-logo-dark.png"
                              alt="PREPTORA" 
                              class="h-6 sm:h-7 lg:h-8 w-auto object-contain drop-shadow">
                     </div>
@@ -58,12 +71,12 @@
                     @elseif($index === 1)
                         <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight text-white font-heading leading-[1.05] mb-3 sm:mb-4 uppercase drop-shadow-md">
                             POWERFUL PERFORMANCE<br>
-                            <span class="text-gradient-gold">ELEGANT DESIGN</span>
+                            <span class="text-gradient-gold">SMART TECHNOLOGY</span>
                         </h1>
                     @else
                         <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight text-white font-heading leading-[1.05] mb-3 sm:mb-4 uppercase drop-shadow-md">
-                            PURE WATER<br>
-                            <span class="text-sky-400">HEALTHIER LIVING</span>
+                            ELEGANT DESIGN<br>
+                            <span class="text-gradient-gold">POWERFUL EXTRACTION</span>
                         </h1>
                     @endif
 
@@ -127,30 +140,30 @@
                                 <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">Low<br>Noise</span>
                             </div>
                         @else
-                            <!-- Slide 3 Features -->
+                            <!-- Slide 3 Features (GOLD BLDC T-Shape) -->
                             <div class="flex flex-col items-center text-center group">
-                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-sky-400/70 bg-black/40 flex items-center justify-center text-sky-400 shadow-md backdrop-blur-sm group-hover:border-sky-400 group-hover:scale-105 transition-all">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-gold/70 bg-black/40 flex items-center justify-center text-gold shadow-md backdrop-blur-sm group-hover:border-gold group-hover:scale-105 transition-all">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M10 18h4"/></svg>
                                 </div>
-                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">Modern<br>Purification</span>
+                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">T-Shape<br>Design</span>
                             </div>
                             <div class="flex flex-col items-center text-center group">
-                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-sky-400/70 bg-black/40 flex items-center justify-center text-sky-400 shadow-md backdrop-blur-sm group-hover:border-sky-400 group-hover:scale-105 transition-all">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                                </div>
-                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">Thoughtful<br>Design</span>
-                            </div>
-                            <div class="flex flex-col items-center text-center group">
-                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-sky-400/70 bg-black/40 flex items-center justify-center text-sky-400 shadow-md backdrop-blur-sm group-hover:border-sky-400 group-hover:scale-105 transition-all">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-gold/70 bg-black/40 flex items-center justify-center text-gold shadow-md backdrop-blur-sm group-hover:border-gold group-hover:scale-105 transition-all">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                                 </div>
-                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">Everyday<br>Convenience</span>
+                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">1900 m³/hr<br>Suction</span>
                             </div>
                             <div class="flex flex-col items-center text-center group">
-                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-sky-400/70 bg-black/40 flex items-center justify-center text-sky-400 shadow-md backdrop-blur-sm group-hover:border-sky-400 group-hover:scale-105 transition-all">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-gold/70 bg-black/40 flex items-center justify-center text-gold shadow-md backdrop-blur-sm group-hover:border-gold group-hover:scale-105 transition-all">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
                                 </div>
-                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">Customer<br>Support</span>
+                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">9 Speed<br>Level</span>
+                            </div>
+                            <div class="flex flex-col items-center text-center group">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-gold/70 bg-black/40 flex items-center justify-center text-gold shadow-md backdrop-blur-sm group-hover:border-gold group-hover:scale-105 transition-all">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                </div>
+                                <span class="text-[10px] sm:text-xs text-slate-200 font-semibold text-center leading-tight mt-1.5 sm:mt-2 min-h-[26px] flex items-center justify-center">BLDC<br>Motor</span>
                             </div>
                         @endif
                     </div>
@@ -239,8 +252,10 @@
             <!-- Left Banner: Kitchen Chimney -->
             <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg bg-[#06182B] h-[260px] sm:h-[290px] md:h-[300px] lg:h-[320px] flex items-center p-6 sm:p-8 lg:p-10 group transition-all duration-300 hover:shadow-2xl">
                 <!-- Product Background Photography -->
-                <img src="/images/banners/banner-kitchen-chimney.jpg" 
-                     alt="PREPTORA Kitchen Chimney - Powerful Suction. Smoke-Free Kitchen." 
+                <img src="/images/banners/banner-kitchen-chimney-preptora.webp"
+                     alt="PREPTORA GALAXY BLDC+ Kitchen Chimney"
+                     width="1200"
+                     height="675"
                      class="absolute inset-0 w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-700 ease-out">
                 <!-- High-readability Dark Navy Gradient Overlay -->
                 <div class="absolute inset-0 bg-gradient-to-r from-[#06182B] via-[#06182B]/85 via-45% to-transparent pointer-events-none"></div>
@@ -270,8 +285,10 @@
             <!-- Right Banner: RO Water Purifier -->
             <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg bg-[#0252A2] h-[260px] sm:h-[290px] md:h-[300px] lg:h-[320px] flex items-center p-6 sm:p-8 lg:p-10 group transition-all duration-300 hover:shadow-2xl">
                 <!-- Product Background Photography -->
-                <img src="/images/banners/banner-ro-water-purifier.jpg" 
-                     alt="PREPTORA RO Water Purifier - Pure Water. Healthier Families." 
+                <img src="/images/banners/banner-ro-coming-soon.webp"
+                     alt="PREPTORA RO Water Purifier - Coming Soon"
+                     width="1200"
+                     height="675"
                      class="absolute inset-0 w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-700 ease-out">
                 <!-- Electric Royal Blue Gradient Overlay -->
                 <div class="absolute inset-0 bg-gradient-to-r from-[#024DA6] via-[#024DA6]/85 via-45% to-transparent pointer-events-none"></div>
@@ -279,9 +296,14 @@
                 
                 <!-- Left-aligned Content -->
                 <div class="relative z-10 max-w-xs sm:max-w-sm">
-                    <span class="text-[#38BDF8] text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] font-mono block mb-1.5 sm:mb-2 drop-shadow-sm">
-                        PREPTORA
-                    </span>
+                    <div class="flex items-center gap-2 mb-1.5 sm:mb-2">
+                        <span class="text-[#38BDF8] text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] font-mono drop-shadow-sm">
+                            PREPTORA
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-gold/20 border border-gold/50 text-gold text-[9px] font-extrabold uppercase tracking-wider">
+                            Coming Soon
+                        </span>
+                    </div>
                     <h3 class="text-2xl sm:text-3xl lg:text-[28px] xl:text-[32px] font-black text-white font-heading uppercase tracking-tight leading-tight mb-2 sm:mb-2.5 drop-shadow-sm">
                         RO WATER PURIFIER
                     </h3>
@@ -322,38 +344,22 @@
             </p>
 
             <!-- Working Category Filter Tabs -->
-            <div class="flex items-center justify-center gap-2 sm:gap-3 mt-8">
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-8">
                 <button type="button" 
                         data-filter="all" 
-                        class="category-tab-btn px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 bg-gold text-navy-deep shadow-md">
+                        class="category-tab-btn px-4 sm:px-6 py-2.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-200 bg-gold text-navy-deep shadow-md max-w-full whitespace-normal text-center">
                     All Products
                 </button>
                 <button type="button" 
                         data-filter="kitchen-chimney" 
-                        class="category-tab-btn px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 bg-white text-navy-deep border border-slate-200 hover:border-gold hover:text-gold shadow-sm">
+                        class="category-tab-btn px-4 sm:px-6 py-2.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-200 bg-white text-navy-deep border border-slate-200 hover:border-gold hover:text-gold shadow-sm max-w-full whitespace-normal text-center">
                     Kitchen Chimney
-                </button>
-                <button type="button" 
-                        data-filter="ro-water-purifier" 
-                        class="category-tab-btn px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 bg-white text-navy-deep border border-slate-200 hover:border-gold hover:text-gold shadow-sm inline-flex items-center gap-1.5">
-                    <span>RO Water Purifier</span>
-                    <span class="text-[9px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Coming Soon</span>
                 </button>
             </div>
         </div>
 
         <!-- 3 Product Cards Grid (Matching 3 Approved Chimney Model Families) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
-            <!-- RO Water Purifier Coming Soon State for Tab Switch -->
-            <div id="ro-water-purifier-empty-state" class="col-span-full hidden py-14 px-6 rounded-3xl bg-gradient-to-br from-[#06182B] via-[#0A2540] to-[#0252A2] text-white text-center shadow-xl border border-gold/30">
-                <span class="inline-block text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-[0.25em] mb-2">RO Water Purifier</span>
-                <h3 class="text-3xl sm:text-4xl font-black font-heading uppercase text-gold tracking-tight mb-3">Coming Soon</h3>
-                <p class="text-sm sm:text-base text-slate-200 max-w-lg mx-auto mb-6">We’re preparing our next generation of water purification solutions. Stay tuned.</p>
-                <a href="{{ url('/products/ro-water-purifier') }}" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-navy-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition-all">
-                    <span>View Purifier Page</span>
-                    <svg class="w-4 h-4 text-navy-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </a>
-            </div>
             @foreach($featuredProducts as $product)
                 <div class="product-item-card rounded-2xl border border-slate-200 bg-white hover:border-gold/60 hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group relative"
                      data-category="{{ $product->category->slug }}">
@@ -497,8 +503,10 @@
 
             <!-- Right Photographic Visual -->
             <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-700/80 relative">
-                <img src="/images/lifestyle/modern-indian-homes.jpg" 
-                     alt="Modern Indian Kitchen by PREPTORA" 
+                <img src="/images/lifestyle/modern-indian-homes-preptora.webp"
+                     alt="PREPTORA GALAXY BLDC Kitchen Chimney in Modern Indian Kitchen"
+                     width="1280"
+                     height="800"
                      class="w-full h-80 object-cover object-center transform hover:scale-102 transition-transform duration-700">
             </div>
         </div>
@@ -543,9 +551,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <!-- Left Col (4 cols): Airflow Suction Graphic -->
             <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-md text-center">
-                <img src="/images/technology/chimney-airflow-tech.jpg" 
-                     alt="Filterless Chimney High-Speed Suction Airflow" 
-                     class="w-full h-auto object-contain max-h-72 mx-auto">
+                <img src="/images/technology/chimney-airflow-tech-preptora.webp"
+                     alt="PREPTORA GALAXY BLDC+ Powerful Upward Vortex Air Extraction"
+                     width="1000"
+                     height="750"
+                     class="w-full h-auto object-contain max-h-72 mx-auto rounded-2xl">
                 <p class="text-xs text-slate-500 font-semibold mt-4">Powerful Upward Vortex Air Extraction</p>
             </div>
 
@@ -777,9 +787,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <!-- Left Banner: Become a PREPTORA Dealer -->
             <div class="rounded-3xl bg-navy-deep text-white p-8 sm:p-10 relative overflow-hidden shadow-xl flex flex-col justify-between min-h-[300px]">
-                <img src="/images/banners/dealer-showroom.jpg" 
-                     alt="Dealer Kitchen Showroom" 
-                     class="absolute inset-0 w-full h-full object-cover object-center opacity-30">
+                <img src="/images/banners/dealer-showroom-preptora.webp"
+                     alt="PREPTORA Authorized Kitchen Chimney Showroom"
+                     width="1200"
+                     height="675"
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-35">
                 <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-transparent"></div>
 
                 <div class="relative z-10 space-y-4">
@@ -819,9 +831,11 @@
 
             <!-- Right Banner: Need Service or Support? -->
             <div class="rounded-3xl bg-navy-deep text-white p-8 sm:p-10 relative overflow-hidden shadow-xl flex flex-col justify-between min-h-[300px]">
-                <img src="/images/banners/service-technician.jpg" 
-                     alt="Service Expert" 
-                     class="absolute inset-0 w-full h-full object-cover object-center opacity-30">
+                <img src="/images/banners/service-technician-preptora.webp"
+                     alt="PREPTORA Certified Technician Installing GOLD BLDC Chimney"
+                     width="1200"
+                     height="675"
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-35">
                 <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-transparent"></div>
 
                 <div class="relative z-10 space-y-4">

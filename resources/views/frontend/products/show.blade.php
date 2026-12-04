@@ -59,11 +59,24 @@
                     </div>
                 @endif
 
-                <!-- Lifestyle Kitchen Banner (Matching Screenshot) -->
-                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm mt-4">
-                    <img src="/images/lifestyle/modern-indian-homes.jpg" 
-                         alt="PREPTORA in Modern Modular Kitchen" 
-                         class="w-full h-40 object-cover object-center">
+                <!-- Model-Specific Lifestyle Kitchen Banner -->
+                @php
+                    $lifestyleMap = [
+                        'preptora-galaxy-90-curve-chimney' => '/images/lifestyle/galaxy-bldc-plus-lifestyle.webp',
+                        'galaxy-90-75-60-cm-bldc-plus' => '/images/lifestyle/galaxy-bldc-plus-lifestyle.webp',
+                        'preptora-galaxy-60-t-shape-chimney' => '/images/lifestyle/galaxy-bldc-lifestyle.webp',
+                        'galaxy-90-75-60-cm-bldc' => '/images/lifestyle/galaxy-bldc-lifestyle.webp',
+                        'preptora-sleek-incline-90-chimney' => '/images/lifestyle/gold-bldc-lifestyle.webp',
+                        'gold-90-75-60-bldc' => '/images/lifestyle/gold-bldc-lifestyle.webp',
+                    ];
+                    $lifestyleBanner = $lifestyleMap[$product->slug] ?? $product->main_image;
+                @endphp
+                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm mt-4 bg-slate-50">
+                    <img src="{{ $lifestyleBanner }}"
+                         alt="{{ $product->name }} in Modern Modular Kitchen"
+                         width="1200"
+                         height="600"
+                         class="w-full aspect-[2/1] object-cover object-center">
                 </div>
             </div>
 

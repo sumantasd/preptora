@@ -10,7 +10,7 @@
 ========================================================================= -->
 <section class="bg-navy-deep text-white py-14 lg:py-16 relative overflow-hidden border-b border-slate-800">
     <div class="absolute inset-0 z-0 opacity-30">
-        <img src="/images/banners/service-technician.jpg" alt="PREPTORA Support" class="w-full h-full object-cover object-center">
+        <img src="/images/banners/service-technician-preptora.webp" alt="PREPTORA Support" width="1200" height="675" class="w-full h-full object-cover object-center">
     </div>
     <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-transparent z-0"></div>
 
@@ -190,8 +190,10 @@
             <!-- Right (4 cols): Need More Help? Card (Matching Screenshot) -->
             <div class="lg:col-span-4 bg-navy-deep text-white rounded-3xl p-7 border border-slate-800 shadow-xl space-y-5">
                 <div class="flex items-center gap-3">
-                    <img src="/images/banners/service-technician.jpg" 
+                    <img src="/images/banners/service-technician-preptora.webp"
                          alt="Support Engineer" 
+                         width="1200"
+                         height="675"
                          class="w-14 h-14 rounded-full object-cover object-top border-2 border-gold shadow-md">
                     <div>
                         <h4 class="text-sm font-bold text-white font-heading uppercase">Need More Help?</h4>

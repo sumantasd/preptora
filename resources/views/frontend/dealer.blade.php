@@ -7,7 +7,7 @@
 <!-- Header Banner -->
 <section class="relative bg-navy-deep text-white py-16 lg:py-24 border-b border-navy-dark overflow-hidden">
     <div class="absolute inset-0 z-0">
-        <img src="/images/banners/dealer-showroom.jpg" alt="PREPTORA Dealer Showroom" class="w-full h-full object-cover opacity-25">
+        <img src="/images/banners/dealer-showroom-preptora.webp" alt="PREPTORA Dealer Showroom" width="1200" height="675" class="w-full h-full object-cover opacity-30">
         <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-navy-dark/95"></div>
     </div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">

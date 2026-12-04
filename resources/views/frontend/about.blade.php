@@ -10,7 +10,7 @@
 ========================================================================= -->
 <section class="bg-navy-deep text-white py-14 lg:py-20 relative overflow-hidden border-b border-slate-800">
     <div class="absolute inset-0 z-0 opacity-30">
-        <img src="/images/slides/slide-1-all-products.jpg" alt="About PREPTORA" class="w-full h-full object-cover object-center">
+        <img src="/images/slides/hero-galaxy-bldc-plus-desktop.webp" alt="About PREPTORA - GALAXY BLDC+ Kitchen Chimney" width="1920" height="850" class="w-full h-full object-cover object-center">
     </div>
     <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-transparent z-0"></div>
 
@@ -57,8 +57,10 @@
             </div>
 
             <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-200">
-                <img src="/images/lifestyle/modern-indian-homes.jpg" 
-                     alt="PREPTORA Engineering Precision" 
+                <img src="/images/lifestyle/modern-indian-homes-preptora.webp"
+                     alt="PREPTORA GALAXY BLDC Kitchen Chimney in Modern Indian Home"
+                     width="1280"
+                     height="800"
                      class="w-full h-80 lg:h-96 object-cover object-center">
             </div>
         </div>

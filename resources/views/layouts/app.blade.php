@@ -15,7 +15,7 @@
     <meta property="og:description" content="@yield('meta_description', 'Smart Living. Pure Living. Premium Kitchen Chimneys and RO Water Purifiers.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="{{ url('/images/slides/slide-1-all-products.jpg') }}">
+    <meta property="og:image" content="{{ url('/images/slides/hero-galaxy-bldc-plus-desktop.webp') }}">
 
     <!-- Favicon & Device Icons (Official PREPTORA P Emblem) -->
     <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32x32.png">
